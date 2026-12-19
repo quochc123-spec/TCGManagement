@@ -1,0 +1,19 @@
+﻿@model TCGManagement.Models.CardSet
+@{
+    ViewData["Title"] = "Xóa bộ mở rộng";
+}
+
+<h3>Bạn có chắc muốn xóa bộ "@Model.Name" (@Model.Code)?</h3>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger mt-3"></div>
+
+<div class="mt-3">
+    <p><strong>Ngày phát hành:</strong> @Model.ReleaseDate.ToString("dd/MM/yyyy")</p>
+    <p><strong>Số thẻ hiện có:</strong> @Model.Cards.Count</p>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>

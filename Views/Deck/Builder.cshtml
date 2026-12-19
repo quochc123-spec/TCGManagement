@@ -1,0 +1,120 @@
+﻿@model TCGManagement.Models.Deck
+@{
+    ViewData["Title"] = $"Deck Builder - {Model.Name}";
+    var availableCards = ViewBag.AvailableCards as List<TCGManagement.Models.Card> ?? new();
+    var mainDeck = Model.DeckCards.Where(dc => !dc.IsSideDeck).ToList();
+    var sideDeck = Model.DeckCards.Where(dc => dc.IsSideDeck).ToList();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">@Model.Name</h2>
+        <small class="text-muted">@Model.Description</small>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Danh sách Deck</a>
+</div>
+
+<div class="row g-4">
+    <!-- Cột trái: Thư viện thẻ bài -->
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <form asp-action="Builder" asp-route-id="@Model.Id" method="get" class="d-flex gap-2">
+                    <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control form-control-sm" placeholder="Tìm thẻ để thêm vào deck..." />
+                    <button type="submit" class="btn btn-sm btn-primary">Tìm</button>
+                </form>
+            </div>
+            <div class="card-body" style="max-height: 600px; overflow-y: auto;">
+                <div class="row row-cols-2 row-cols-sm-3 g-2">
+                    @foreach (var card in availableCards)
+                    {
+                        <div class="col">
+                            <div class="border rounded p-2 h-100 d-flex flex-column justify-content-between text-center">
+                                <img src="@(string.IsNullOrEmpty(card.ImageUrl) ? "https://via.placeholder.com/150x210?text=No+Image" : card.ImageUrl)"
+                                     class="img-fluid rounded mb-1" style="height: 140px; object-fit: cover;" alt="@card.Name" />
+                                <div class="small fw-bold text-truncate" title="@card.Name">@card.Name</div>
+                                <div class="d-flex gap-1 mt-2">
+                                    <form asp-action="AddCard" method="post" class="w-50">
+                                        <input type="hidden" name="deckId" value="@Model.Id" />
+                                        <input type="hidden" name="cardId" value="@card.Id" />
+                                        <input type="hidden" name="isSideDeck" value="false" />
+                                        <button type="submit" class="btn btn-sm btn-success w-100">+ Main</button>
+                                    </form>
+                                    <form asp-action="AddCard" method="post" class="w-50">
+                                        <input type="hidden" name="deckId" value="@Model.Id" />
+                                        <input type="hidden" name="cardId" value="@card.Id" />
+                                        <input type="hidden" name="isSideDeck" value="true" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary w-100">+ Side</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cột phải: Nội dung bộ bài -->
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-primary text-white d-flex justify-content-between">
+                <span>Main Deck</span>
+                <strong>@mainDeck.Sum(x => x.Quantity) lá</strong>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in mainDeck)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>@item.Card?.Name</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <form asp-action="RemoveCard" method="post" class="d-inline">
+                                <input type="hidden" name="deckId" value="@Model.Id" />
+                                <input type="hidden" name="cardId" value="@item.CardId" />
+                                <input type="hidden" name="isSideDeck" value="false" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">-</button>
+                            </form>
+                            <span class="fw-bold">@item.Quantity</span>
+                            <form asp-action="AddCard" method="post" class="d-inline">
+                                <input type="hidden" name="deckId" value="@Model.Id" />
+                                <input type="hidden" name="cardId" value="@item.CardId" />
+                                <input type="hidden" name="isSideDeck" value="false" />
+                                <button type="submit" class="btn btn-sm btn-outline-success">+</button>
+                            </form>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between">
+                <span>Side Deck</span>
+                <strong>@sideDeck.Sum(x => x.Quantity) lá</strong>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in sideDeck)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>@item.Card?.Name</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <form asp-action="RemoveCard" method="post" class="d-inline">
+                                <input type="hidden" name="deckId" value="@Model.Id" />
+                                <input type="hidden" name="cardId" value="@item.CardId" />
+                                <input type="hidden" name="isSideDeck" value="true" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">-</button>
+                            </form>
+                            <span class="fw-bold">@item.Quantity</span>
+                            <form asp-action="AddCard" method="post" class="d-inline">
+                                <input type="hidden" name="deckId" value="@Model.Id" />
+                                <input type="hidden" name="cardId" value="@item.CardId" />
+                                <input type="hidden" name="isSideDeck" value="true" />
+                                <button type="submit" class="btn btn-sm btn-outline-success">+</button>
+                            </form>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

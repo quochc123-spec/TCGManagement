@@ -1,0 +1,28 @@
+﻿@model IEnumerable<TCGManagement.Models.Deck>
+@{
+    ViewData["Title"] = "Danh sách bộ bài";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Bộ bài của tôi</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Tạo bộ bài mới</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    @foreach (var deck in Model)
+    {
+        var totalCards = deck.DeckCards.Sum(dc => dc.Quantity);
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@deck.Name</h5>
+                    <p class="card-text text-muted small">@deck.Description</p>
+                    <span class="badge bg-info text-dark">Tổng: @totalCards lá</span>
+                </div>
+                <div class="card-footer bg-white">
+                    <a asp-action="Builder" asp-route-id="@deck.Id" class="btn btn-sm btn-outline-primary w-100">Mở Deck Builder</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

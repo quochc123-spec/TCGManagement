@@ -1,0 +1,54 @@
+﻿@model IEnumerable<TCGManagement.Models.Card>
+@{
+    ViewData["Title"] = "Thư viện thẻ bài";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Thư viện thẻ bài</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Thêm thẻ mới</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Tìm theo tên thẻ..." />
+    </div>
+    <div class="col-md-4">
+        <select name="setId" asp-items="ViewBag.CardSets" class="form-select">
+            <option value="">-- Tất cả bộ mở rộng --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-outline-secondary w-100">Lọc</button>
+    </div>
+</form>
+@if (!Model.Any())
+{
+    <div class="alert alert-light border text-center text-muted py-4">
+        <img src="images/nothing.jpg" />
+        It's nothing. Please add a new card for this set!
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://via.placeholder.com/250x350?text=No+Image" : item.ImageUrl)"
+                    class="card-img-top object-fit-cover" style="height: 260px;" alt="@item.Name" />
+                    <div class="card-body">
+                        <h5 class="card-title text-truncate">@item.Name</h5>
+                        <p class="card-text small text-muted mb-1">@item.CardSet?.Name | @item.Rarity</p>
+                        <p class="fw-bold text-success mb-0">@item.EstimatedPrice.ToString("N0") đ</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Xem</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Xóa</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

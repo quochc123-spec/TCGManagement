@@ -1,0 +1,45 @@
+﻿@model IEnumerable<TCGManagement.Models.CardSet>
+@{
+    ViewData["Title"] = "Quản lý bộ mở rộng";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Bộ mở rộng (Card Sets)</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Thêm bộ mở rộng</a>
+</div>
+@if (!Model.Any())
+{
+    <div class="alert alert-light border text-center text-muted py-4">
+        <img src="images/nothing.jpg" />
+        It's nothing. Please add a new Card Set before add any card!
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Mã (Code)</th>
+                <th>Tên bộ mở rộng</th>
+                <th>Ngày phát hành</th>
+                <th>Số lượng thẻ</th>
+                <th style="width: 150px;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><span class="badge bg-dark">@item.Code</span></td>
+                    <td>@item.Name</td>
+                    <td>@item.ReleaseDate.ToString("dd/MM/yyyy")</td>
+                    <td>@item.Cards.Count thẻ</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

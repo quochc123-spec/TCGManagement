@@ -1,0 +1,14 @@
+﻿@model TCGManagement.Models.Card
+@{
+    ViewData["Title"] = "Xóa thẻ bài";
+}
+
+<h3>Bạn có chắc muốn xóa thẻ "@Model.Name"?</h3>
+<div class="mt-3">
+    <p><strong>Bộ mở rộng:</strong> @Model.CardSet?.Name</p>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>
