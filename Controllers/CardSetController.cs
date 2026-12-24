@@ -2,6 +2,7 @@
 using TCGManagement.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TCGManagement.Controllers
 {
@@ -23,6 +24,7 @@ namespace TCGManagement.Controllers
             return View(cardSets);
         }
         //GET: /CardSet/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View(new CardSet { ReleaseDate = DateTime.Today });
@@ -30,6 +32,7 @@ namespace TCGManagement.Controllers
         //POST: /CardSet/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(CardSet cardSet)
         {
             cardSet.Code = cardSet.Code.Trim().ToUpper();
@@ -49,6 +52,7 @@ namespace TCGManagement.Controllers
             return View(cardSet);
         }
         //GET: /CardSet/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -61,6 +65,7 @@ namespace TCGManagement.Controllers
         //POST: /CardSet/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, CardSet cardSet)
         {
             if (id != cardSet.Id) return NotFound();
@@ -82,6 +87,7 @@ namespace TCGManagement.Controllers
             return View(cardSet);
         }
         //GET: /CardSet/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -97,6 +103,7 @@ namespace TCGManagement.Controllers
         //POST: /CardSet/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var cardSet = await _context.CardSets
