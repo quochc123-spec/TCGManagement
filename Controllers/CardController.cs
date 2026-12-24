@@ -3,6 +3,7 @@ using TCGManagement.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TCGManagement.Controllers
 {
@@ -55,6 +56,7 @@ namespace TCGManagement.Controllers
             }
 
             // GET: /Card/Create
+            [Authorize(Roles = "Admin")]
             public async Task<IActionResult> Create()
             {
                 ViewBag.CardSets = new SelectList(await _context.CardSets.ToListAsync(), "Id", "Name");
@@ -64,6 +66,7 @@ namespace TCGManagement.Controllers
             // POST: /Card/Create
             [HttpPost]
             [ValidateAntiForgeryToken]
+            [Authorize(Roles = "Admin")]
             public async Task<IActionResult> Create(Card card, IFormFile? imageFile)
             {
                 if (ModelState.IsValid)
@@ -83,6 +86,7 @@ namespace TCGManagement.Controllers
             }
 
             // GET: /Card/Edit/5
+            [Authorize(Roles = "Admin")]
             public async Task<IActionResult> Edit(int? id)
             {
                 if (id == null) return NotFound();
@@ -97,6 +101,7 @@ namespace TCGManagement.Controllers
             // POST: /Card/Edit/5
             [HttpPost]
             [ValidateAntiForgeryToken]
+            [Authorize(Roles = "Admin")]
             public async Task<IActionResult> Edit(int id, Card card, IFormFile? imageFile)
             {
                 if (id != card.Id) return NotFound();
@@ -119,6 +124,7 @@ namespace TCGManagement.Controllers
             }
 
             // GET: /Card/Delete/5
+            [Authorize(Roles = "Admin")]
             public async Task<IActionResult> Delete(int? id)
             {
                 if (id == null) return NotFound();
@@ -135,6 +141,7 @@ namespace TCGManagement.Controllers
             // POST: /Card/Delete/5
             [HttpPost, ActionName("Delete")]
             [ValidateAntiForgeryToken]
+            [Authorize(Roles = "Admin")]
             public async Task<IActionResult> DeleteConfirmed(int id)
             {
                 var card = await _context.Cards.FindAsync(id);

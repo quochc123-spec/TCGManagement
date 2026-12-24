@@ -33,20 +33,21 @@ namespace TCGManagement.Data
             }
 
             // 3. Tạo tài khoản Admin mặc định
-            var adminEmail = "admin@cardvault.local";
-            if (await userManager.FindByEmailAsync(adminEmail) == null)
+            var adminUserName = "admin@123";
+            var admin = await userManager.FindByNameAsync(adminUserName);
+            if (admin == null)
             {
-                var admin = new IdentityUser
+                admin = new IdentityUser
                 {
-                    UserName = adminEmail,
-                    Email = adminEmail,
+                    UserName = adminUserName,
+                    Email = adminUserName,
                     EmailConfirmed = true
                 };
-                var result = await userManager.CreateAsync(admin, "Admin@123");
-                if (result.Succeeded)
-                {
-                    await userManager.AddToRoleAsync(admin, "Admin");
-                }
+                await userManager.CreateAsync(admin, "admin123");
+            }
+            if (!await userManager.IsInRoleAsync(admin, "Admin"))
+            {
+                await userManager.AddToRoleAsync(admin, "Admin");
             }
         }
     }
